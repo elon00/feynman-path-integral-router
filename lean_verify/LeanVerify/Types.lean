@@ -1,12 +1,9 @@
+-- Grounded in feynman-path-integral-router (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def feynman_path_integral_routerUnitCostWei : Nat := 100000
+def feynman_path_integral_routerMaxCap : Nat := 10000
+def feynman_path_integral_routerDecimals : Nat := 18
+inductive FeynmanPathIntegralRouterErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
